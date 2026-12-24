@@ -418,6 +418,40 @@
   <div>&copy; 2026 Mohammed Riyaz A — Open to opportunities in Dubai &amp; UAE.</div>
   <div class="visitor-badge"><span>PROFILE VIEWS:</span><span id="viewCount">—</span></div>
 </footer>
+  <script>
+  const ALERT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyLgG1UbQOyE9-7cscb3MnYpXTA7zMbYegXbOQQmmXQ1o7_r3hI2VO111NgexMx6yM/exec';
+
+function sendCvAlert() {
+  if (ALERT_WEBHOOK_URL.includes('AKfycbyLgG1UbQOyE9-7cscb3MnYpXTA7zMbYegXbOQQmmXQ1o7_r3hI2VO111NgexMx6yM')) return;
+
+  const payload = JSON.stringify({
+    event: 'cv_download',
+    file: 'Mohammed_Riyaz_A_CV.pdf',
+    page: location.href,
+    referrer: document.referrer || 'direct',
+    timestamp: new Date().toISOString()
+  });
+
+  // Apps Script web apps accept text/plain reliably without triggering a CORS preflight
+  fetch(ALERT_WEBHOOK_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    keepalive: true,
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: payload
+  }).catch(() => {});
+}
+
+const cvBtn = document.getElementById('downloadCvBtn');
+if (cvBtn) {
+  cvBtn.addEventListener('click', () => {
+    if (typeof gtag === 'function') {
+      gtag('event', 'cv_download', { event_category: 'engagement' });
+    }
+    sendCvAlert();
+  });
+}
+  </script>
 
 <script>
   const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xzegkljv'; // Replace with your Formspree 
