@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammed Riyaz A — Full Stack .NET Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+
+<!-- Google Analytics 4 (GA4): Replace G-XXXXXXXXXX with your Measurement ID -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg2: #0f1525;
+    --bg3: #151d35;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --text: #e8edf5;
+    --text2: #8b9ab5;
+    --border: rgba(0,212,255,0.15);
+    --card: rgba(15,21,37,0.8);
+    --mono: 'Space Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: rgba(10,14,26,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo { font-family: var(--mono); font-size: 14px; color: var(--accent); letter-spacing: 2px; }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    font-family: var(--mono); font-size: 12px; color: var(--text2);
+    text-decoration: none; letter-spacing: 1px; text-transform: uppercase;
+    transition: color 0.3s; position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--accent); transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .menu-toggle {
+    display: none; background: transparent; border: 1px solid var(--border);
+    color: var(--accent); font-family: var(--mono); font-size: 12px; padding: 6px 12px; cursor: pointer;
+  }
+
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 120px 60px 60px; position: relative; z-index: 1;
+  }
+  .hero-content { max-width: 700px; }
+
+  .hero-tag {
+    font-family: var(--mono); font-size: 12px; color: var(--accent);
+    letter-spacing: 3px; text-transform: uppercase; margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+    opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-tag::before { content: ''; width: 40px; height: 1px; background: var(--accent); }
+
+  .hero h1 {
+    font-family: var(--sans); font-size: clamp(42px, 7vw, 80px);
+    font-weight: 700; line-height: 1.05; margin-bottom: 24px;
+    opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  .hero-desc {
+    font-size: 18px; color: var(--text2); line-height: 1.7;
+    max-width: 560px; margin-bottom: 48px;
+    opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-btns {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn-primary {
+    padding: 14px 32px; background: var(--accent); color: var(--bg);
+    font-family: var(--mono); font-size: 13px; font-weight: 700;
+    letter-spacing: 1px; text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.3s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .btn-primary:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,212,255,0.3); }
+
+  .btn-outline {
+    padding: 14px 32px; background: transparent; color: var(--accent);
+    font-family: var(--mono); font-size: 13px; letter-spacing: 1px;
+    text-decoration: none; border: 1px solid var(--accent); transition: all 0.3s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .btn-outline:hover { background: rgba(0,212,255,0.1); transform: translateY(-2px); }
+
+  .btn-cv {
+    padding: 14px 28px; background: rgba(16,185,129,0.14); color: #6ee7b7;
+    font-family: var(--mono); font-size: 13px; letter-spacing: 1px;
+    text-decoration: none; border: 1px solid rgba(16,185,129,0.5); transition: all 0.3s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .btn-cv:hover { background: rgba(16,185,129,0.25); transform: translateY(-2px); }
+
+  .hero-stats {
+    position: absolute; right: 60px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 24px;
+    opacity: 0; animation: fadeLeft 0.8s 1s forwards;
+  }
+  .stat-card {
+    background: var(--card); border: 1px solid var(--border); padding: 20px 28px;
+    text-align: center; backdrop-filter: blur(10px); position: relative; overflow: hidden;
+  }
+  .stat-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+  .stat-number { font-family: var(--mono); font-size: 32px; font-weight: 700; color: var(--accent); line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--text2); letter-spacing: 1px; text-transform: uppercase; margin-top: 6px; }
+
+  section { padding: 100px 60px; position: relative; z-index: 1; }
+  .section-label {
+    font-family: var(--mono); font-size: 11px; color: var(--accent);
+    letter-spacing: 4px; text-transform: uppercase; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); max-width: 80px; }
+  .section-title { font-size: clamp(28px, 4vw, 42px); font-weight: 700; margin-bottom: 60px; line-height: 1.2; }
+
+  #skills { background: var(--bg2); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .skill-category {
+    background: var(--card); border: 1px solid var(--border); padding: 28px;
+    position: relative; overflow: hidden; transition: border-color 0.3s, transform 0.3s;
+  }
+  .skill-category:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .skill-cat-title { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    padding: 5px 12px; background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.2);
+    font-family: var(--mono); font-size: 11px; color: var(--text); letter-spacing: 0.5px; transition: all 0.2s;
+  }
+  .skill-tag.highlight { background: rgba(16,185,129,0.12); border-color: rgba(16,185,129,0.4); color: #6ee7b7; }
+
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(180deg, var(--accent), var(--accent2), transparent); }
+  .timeline-item { position: relative; margin-bottom: 60px; opacity: 0; transform: translateX(-20px); transition: all 0.6s; }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+  .timeline-dot { position: absolute; left: -47px; top: 6px; width: 14px; height: 14px; background: var(--accent); border: 2px solid var(--bg); border-radius: 50%; box-shadow: 0 0 12px var(--accent); }
+  .timeline-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+  .timeline-company { font-weight: 700; font-size: 18px; color: var(--text); }
+  .timeline-period { font-family: var(--mono); font-size: 12px; color: var(--accent); background: rgba(0,212,255,0.1); padding: 4px 10px; border: 1px solid var(--border); }
+  .timeline-role { font-size: 14px; color: var(--accent2); margin-bottom: 16px; font-weight: 500; }
+  .timeline-points { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .timeline-points li { font-size: 14px; color: var(--text2); line-height: 1.6; padding-left: 16px; position: relative; }
+  .timeline-points li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 10px; top: 3px; }
+
+  #projects { background: var(--bg2); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; }
+  .project-card { background: var(--card); border: 1px solid var(--border); padding: 32px; position: relative; overflow: hidden; transition: all 0.4s; }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,212,255,0.1); }
+  .project-number { font-family: var(--mono); font-size: 48px; font-weight: 700; color: rgba(0,212,255,0.08); position: absolute; top: 16px; right: 24px; line-height: 1; }
+  .project-title { font-size: 20px; font-weight: 700; margin-bottom: 12px; color: var(--text); }
+  .project-desc { font-size: 14px; color: var(--text2); line-height: 1.7; margin-bottom: 20px; }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stack-tag { font-family: var(--mono); font-size: 10px; padding: 3px 8px; background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.3); color: #a78bfa; letter-spacing: 0.5px; }
+
+  #contact { text-align: center; background: var(--bg3); }
+  .contact-wrapper { max-width: 600px; margin: 0 auto; }
+  .contact-email-box { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 32px 0; padding: 16px 20px; border: 1px solid var(--border); background: rgba(10,14,26,0.5); }
+  .contact-email { font-family: var(--mono); font-size: clamp(14px, 2.5vw, 20px); color: var(--accent); text-decoration: none; word-break: break-all; }
+  .copy-btn { background: rgba(0,212,255,0.1); border: 1px solid var(--accent); color: var(--accent); font-family: var(--mono); font-size: 11px; padding: 8px 14px; cursor: pointer; text-transform: uppercase; }
+  .copy-btn:hover { background: var(--accent); color: var(--bg); }
+  .social-links { display: flex; justify-content: center; gap: 20px; margin-top: 32px; flex-wrap: wrap; }
+  .social-link { font-family: var(--mono); font-size: 12px; color: var(--text2); text-decoration: none; padding: 10px 20px; border: 1px solid var(--border); letter-spacing: 1px; transition: all 0.3s; text-transform: uppercase; }
+  .social-link:hover { color: var(--accent); border-color: var(--accent); background: rgba(0,212,255,0.05); }
+
+  footer {
+    text-align: center; padding: 28px 24px; font-family: var(--mono); font-size: 11px;
+    color: var(--text2); border-top: 1px solid var(--border); position: relative; z-index: 1;
+    letter-spacing: 1px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .visitor-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid var(--border); background: rgba(15,21,37,0.8); color: var(--accent); font-size: 11px; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeLeft { from { opacity: 0; transform: translateX(30px) translateY(-50%); } to { opacity: 1; transform: translateX(0) translateY(-50%); } }
+
+  .cursor-glow { width: 400px; height: 400px; background: radial-gradient(circle, rgba(0,212,255,0.06), transparent 70%); border-radius: 50%; position: fixed; pointer-events: none; z-index: 0; transform: translate(-50%, -50%); }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .menu-toggle { display: block; }
+    .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: rgba(10,14,26,0.97); padding: 20px 24px; gap: 20px; border-bottom: 1px solid var(--border); }
+    .nav-links.open { display: flex; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-stats { display: none; }
+    section { padding: 60px 24px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .contact-email-box { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<nav>
+  <div class="nav-logo">MR.DEV</div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">MENU</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="about">
+  <div class="hero-content">
+    <div class="hero-tag" id="heroTag">Available for opportunities in Dubai &amp; UAE</div>
+    <h1>Mohammed<br><span>Riyaz A</span></h1>
+    <p class="hero-desc">Full Stack .NET Developer building enterprise-grade web applications and microservices. Specialist in C#, ASP.NET Core, REST APIs, SAP integrations, cloud-native deployments, and database migrations.</p>
+    <div class="hero-btns">
+      <a href="mailto:iamriyaz1001@gmail.com" class="btn-primary">Hire Me</a>
+      <a href="assets/Mohammed_Riyaz_A_CV.pdf" download="Mohammed_Riyaz_A_CV.pdf" class="btn-cv" id="downloadCvBtn">Download CV</a>
+      <a href="https://github.com/RiyazGITTY" target="_blank" class="btn-outline">View GitHub</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-card"><div class="stat-number">4+</div><div class="stat-label">Years Exp</div></div>
+    <div class="stat-card"><div class="stat-number">2</div><div class="stat-label">Companies</div></div>
+    <div class="stat-card"><div class="stat-number">10+</div><div class="stat-label">Modules Built</div></div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-label">What I Work With</div>
+  <h2 class="section-title">Technical Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-category">
+      <div class="skill-cat-title">Backend &amp; Architecture</div>
+      <div class="skill-tags">
+        <span class="skill-tag">C#</span><span class="skill-tag">ASP.NET Core</span><span class="skill-tag">ASP.NET MVC</span>
+        <span class="skill-tag">Web API</span><span class="skill-tag">REST APIs</span><span class="skill-tag">Microservices</span>
+        <span class="skill-tag">EF Core</span><span class="skill-tag">LINQ</span><span class="skill-tag">Background Services</span>
+        <span class="skill-tag">JWT / OAuth / SSO</span><span class="skill-tag highlight">Redis</span><span class="skill-tag highlight">Apache Kafka</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Frontend</div>
+      <div class="skill-tags">
+        <span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span><span class="skill-tag">Bootstrap</span>
+        <span class="skill-tag">JavaScript</span><span class="skill-tag">jQuery</span><span class="skill-tag">Angular</span><span class="skill-tag">React</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Databases &amp; AI</div>
+      <div class="skill-tags">
+        <span class="skill-tag">SQL Server</span><span class="skill-tag">Oracle (PL/SQL)</span><span class="skill-tag">PostgreSQL</span>
+        <span class="skill-tag highlight">pgvector</span><span class="skill-tag highlight">MongoDB</span><span class="skill-tag">DB Migration</span>
+        <span class="skill-tag highlight">RAG / LLMs / MCP</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-title">Cloud, DevOps &amp; Testing</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Azure (AZ-900)</span><span class="skill-tag highlight">Docker</span><span class="skill-tag highlight">Kubernetes</span>
+        <span class="skill-tag highlight">CI/CD Pipelines</span><span class="skill-tag highlight">xUnit / NUnit</span>
+        <span class="skill-tag">Git / GitHub</span><span class="skill-tag">Visual Studio</span><span class="skill-tag">Postman</span>
+        <span class="skill-tag">SAP Integration</span><span class="skill-tag">Agile / Scrum</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-label">Career Journey</div>
+  <h2 class="section-title">Work Experience</h2>
+  <div class="timeline">
+    <div class="timeline-item visible">
+      <div class="timeline-dot"></div>
+      <div class="timeline-header">
+        <div class="timeline-company">ADR Infotech — Rane Group</div>
+        <div class="timeline-period">Oct 2023 – Present</div>
+      </div>
+      <div class="timeline-role">Junior .NET Developer</div>
+      <ul class="timeline-points">
+        <li>Built .NET MVC &amp; Web API apps integrating with SAP for Capex, TAMS, GRN, Workflow, and Digital Signature modules</li>
+        <li>Developed .NET Core background services to automate SAP data fetching and sync</li>
+        <li>Designed secure REST APIs for internal systems and mobile apps</li>
+        <li>Led Oracle to PostgreSQL database migration — zero data loss, improved query performance</li>
+        <li>Modernized ASPX apps to .NET Core MVC with Bootstrap UI and JWT-based auth</li>
+      </ul>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot" style="background: var(--accent2); box-shadow: 0 0 12px var(--accent2);"></div>
+      <div class="timeline-header">
+        <div class="timeline-company">Human Cloud Soft</div>
+        <div class="timeline-period">Jul 2022 – Oct 2023</div>
+      </div>
+      <div class="timeline-role">Software Trainee — Full Stack .NET Developer</div>
+      <ul class="timeline-points">
+        <li>Developed ERP warehouse modules — inventory, dispatch, inward/outward, stock movement tracking</li>
+        <li>Built responsive UI screens using Bootstrap and improved UX for operations teams</li>
+        <li>Wrote SQL stored procedures and optimized backend logic for high-volume transactions</li>
+        <li>Followed Agile practices — sprint planning, testing, and continuous delivery</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label">What I've Built</div>
+  <h2 class="section-title">Featured Projects</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-number">01</div>
+      <div class="project-title">SAP Integration Platform</div>
+      <p class="project-desc">Enterprise-grade .NET solution integrating with SAP for Rane Group. Automated Capex approvals, GRN processing, TAMS tracking, and Digital Signatures with real-time sync and alerts.</p>
+      <div class="project-stack"><span class="stack-tag">C#</span><span class="stack-tag">ASP.NET Core</span><span class="stack-tag">SAP</span><span class="stack-tag">PostgreSQL</span><span class="stack-tag">JWT</span></div>
+    </div>
+    <div class="project-card">
+      <div class="project-number">02</div>
+      <div class="project-title">Oracle → PostgreSQL Migration</div>
+      <p class="project-desc">Full database migration for a production ERP system: schema redesign, PL/SQL to PL/pgSQL conversion, validation, and tuning with zero data loss.</p>
+      <div class="project-stack"><span class="stack-tag">Oracle</span><span class="stack-tag">PostgreSQL</span><span class="stack-tag">PL/pgSQL</span><span class="stack-tag">Migration</span></div>
+    </div>
+    <div class="project-card">
+      <div class="project-number">03</div>
+      <div class="project-title">ERP Warehouse Management</div>
+      <p class="project-desc">End-to-end warehouse workflow modules covering inventory, dispatch, inward/outward processing, and stock movement tracking.</p>
+      <div class="project-stack"><span class="stack-tag">C#</span><span class="stack-tag">ASP.NET</span><span class="stack-tag">SQL Server</span><span class="stack-tag">Bootstrap</span></div>
+    </div>
+    <div class="project-card">
+      <div class="project-number">04</div>
+      <div class="project-title">ASPX → .NET Core Modernization</div>
+      <p class="project-desc">Upgraded legacy ASPX applications to .NET Core MVC with JWT authentication, RBAC, and responsive Bootstrap UI.</p>
+      <div class="project-stack"><span class="stack-tag">ASP.NET Core</span><span class="stack-tag">MVC</span><span class="stack-tag">JWT</span><span class="stack-tag">Bootstrap</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-wrapper">
+    <div class="section-label" style="justify-content:center">Get In Touch</div>
+    <h2 class="section-title">Let's Work Together</h2>
+    <p style="color:var(--text2); font-size:16px; line-height:1.7; margin-bottom:8px;">
+      Actively looking for Full Stack .NET Developer opportunities in Dubai &amp; UAE.
+    </p>
+    <div class="contact-email-box">
+      <a href="mailto:iamriyaz1001@gmail.com" class="contact-email">iamriyaz1001@gmail.com</a>
+      <button class="copy-btn" id="copyEmailBtn">Copy</button>
+    </div>
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/mohammedriyazdeveloper" target="_blank" class="social-link">LinkedIn</a>
+      <a href="https://github.com/RiyazGITTY" target="_blank" class="social-link">GitHub</a>
+      <a href="tel:+918489868675" class="social-link">+91 848 986 8675</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>&copy; 2026 Mohammed Riyaz A — Open to opportunities in Dubai &amp; UAE.</div>
+  <div class="visitor-badge"><span>PROFILE VIEWS:</span><span id="viewCount">—</span></div>
+</footer>
+
+<script>
+  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID'; // Replace with your Formspree form ID
+
+  function notifyEmail(eventType, extra = {}) {
+    if (FORMSPREE_ENDPOINT.includes('YOUR_FORM_ID')) return;
+    const payload = {
+      event: eventType,
+      referrer: document.referrer || 'direct',
+      page: location.href,
+      userAgent: navigator.userAgent,
+      timestamp: new Date().toISOString(),
+      ...extra
+    };
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(FORMSPREE_ENDPOINT, new Blob([JSON.stringify(payload)], { type: 'application/json' }));
+    } else {
+      fetch(FORMSPREE_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), keepalive: true }).catch(() => {});
+    }
+  }
+
+  // Notify once per browser tab session on portfolio view
+  if (!sessionStorage.getItem('portfolio_view_notified')) {
+    sessionStorage.setItem('portfolio_view_notified', '1');
+    notifyEmail('portfolio_view');
+  }
+
+  // Notify + GA4 event on CV download
+  const cvBtn = document.getElementById('downloadCvBtn');
+  if (cvBtn) {
+    cvBtn.addEventListener('click', () => {
+      if (typeof gtag === 'function') gtag('event', 'cv_download', { event_category: 'engagement' });
+      notifyEmail('cv_download', { file: 'Mohammed_Riyaz_A_CV.pdf' });
+    });
+  }
+
+  const glow = document.getElementById('cursorGlow');
+  document.addEventListener('mousemove', e => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; });
+
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.timeline-item').forEach(el => observer.observe(el));
+
+  const tag = document.getElementById('heroTag');
+  if (tag) {
+    const originalText = 'Available for opportunities in Dubai & UAE';
+    tag.textContent = '';
+    let i = 0;
+    setTimeout(() => {
+      const interval = setInterval(() => {
+        tag.textContent += originalText[i];
+        i++;
+        if (i >= originalText.length) clearInterval(interval);
+      }, 40);
+    }, 500);
+  }
+
+  const copyBtn = document.getElementById('copyEmailBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText('iamriyaz1001@gmail.com').then(() => {
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => copyBtn.textContent = 'Copy', 2000);
+      });
+    });
+  }
+
+  fetch('https://api.counterapi.dev/v1/riyazgitty-portfolio/visits/up')
+    .then(res => res.json())
+    .then(data => { document.getElementById('viewCount').textContent = data.count ?? '—'; })
+    .catch(() => { document.getElementById('viewCount').textContent = '—'; });
+</script>
+</body>
+</html>
